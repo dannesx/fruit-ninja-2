@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Ninja</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
+
+  <!-- Tela Inicial -->
+  <div id="start-screen" class="screen active">
+    <div class="panel start-panel">
+      <div class="dojo-badge">DOJO ARCADE</div>
+      <h1 class="title">🍉 Fruit Ninja</h1>
+      <p class="subtitle">Segure o clique do mouse e arraste para cortar as frutas!</p>
+      <ul class="rules">
+        <li><span class="rule-icon">🍎</span><span>Corte frutas para pontuar <strong>(3+ seguidas = Combo!)</strong></span></li>
+        <li><span class="rule-icon">⚡</span><span>Power-ups: <strong>2x Pontos</strong> e <strong>❄️ Câmera Lenta</strong></span></li>
+        <li><span class="rule-icon">💔</span><span>Deixar fruta cair custa <strong>1 vida</strong> (3 vidas)</span></li>
+        <li><span class="rule-icon">💣</span><span>Cortar uma bomba é <strong>fim de jogo imediato!</strong></span></li>
+      </ul>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <span class="stat-label">🏆 Recorde</span>
+          <span id="start-highscore" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">🪙 Moedas</span>
+          <span id="start-coins" class="stat-value">0</span>
+        </div>
+      </div>
+      <div class="mode-selector">
+        <button id="mode-mouse-btn" class="mode-btn active" type="button">🖱️ Mouse</button>
+        <button id="mode-camera-btn" class="mode-btn" type="button">📷 Câmera</button>
+      </div>
+      <p id="camera-status" class="camera-status hidden">📷 Inicializando câmera...</p>
+      <div class="btn-row">
+        <button id="play-btn" class="btn">▶ Jogar</button>
+        <button id="open-shop-btn" class="btn btn-secondary">🛒 Loja</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela da Loja -->
+  <div id="shop-screen" class="screen">
+    <div class="shop-panel">
+      <div class="shop-header">
+        <h2>🛒 Lojinha</h2>
+        <div class="shop-coins">🪙 <span id="shop-coins">0</span></div>
+        <button id="close-shop-btn" class="btn btn-small">Voltar</button>
+      </div>
+      <div id="shop-sections" class="shop-sections"></div>
+    </div>
+  </div>
+
+  <!-- Tela de Jogo -->
+  <div id="game-screen" class="screen">
+    <div class="hud">
+      <div class="score-box">
+        <div class="hud-stat">
+          <span class="hud-label">PLACAR</span>
+          <span id="score" class="hud-value">0</span>
+        </div>
+        <span class="divider"></span>
+        <div class="hud-stat">
+          <span class="hud-label">RECORDE</span>
+          <span id="highscore" class="hud-value">0</span>
+        </div>
+        <span class="divider"></span>
+        <div class="hud-stat">
+          <span class="hud-label">MOEDAS</span>
+          <span class="hud-value">🪙 <span id="hud-coins">0</span></span>
+        </div>
+      </div>
+      <div id="powerups-display" class="powerups-box"></div>
+      <div id="hud-gesture-status" class="hud-gesture-badge hidden">✋ Mostre a mão</div>
+      <div class="lives-box" id="lives-display">
+        ❤️❤️❤️
+      </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+    <div id="powerup-border" class="powerup-border"></div>
+
+    <!-- Painel de Game Over -->
+    <div id="game-over-panel" class="overlay hidden">
+      <div class="panel gameover-panel">
+        <div class="gameover-badge">FIM DE JOGO</div>
+        <h2>Game Over</h2>
+        <p id="game-over-reason" class="reason"></p>
+        <p id="new-record-badge" class="new-record hidden">🎉 Novo Recorde!</p>
+        <div class="stat-cards gameover-stats">
+          <div class="stat-card highlight">
+            <span class="stat-label">Placar Final</span>
+            <span id="final-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">🏆 Recorde</span>
+            <span id="final-highscore" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">🪙 Moedas</span>
+            <span class="stat-value">+<span id="match-coins">0</span></span>
+            <span class="stat-sub">Total: <span id="total-coins">0</span></span>
+          </div>
+        </div>
+        <p id="gameover-camera-hint" class="camera-hint hidden">👍 Faça joinha na câmera para recomeçar</p>
+        <div class="btn-row">
+          <button id="restart-btn" class="btn">🔄 Recomeçar</button>
+          <button id="gameover-shop-btn" class="btn btn-secondary">🛒 Loja</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="game.js"></script>
+</body>
+</html>
